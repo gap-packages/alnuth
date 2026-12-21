@@ -65,7 +65,7 @@ end );
 ##  As a method of 'Factors' ? AD
 ##
 InstallGlobalFunction(FactorsPolynomialAlnuth, function( poly )
-    local faktoren, fak, coeff, c, lcoeff, irf, i, coeffs, H;
+    local faktoren, fak, lcoeff, irf, i, coeffs, H;
 
     H := CoefficientsRing( DefaultRing( poly ));
     irf := IrrFacsAlgExtPol( poly );
@@ -84,18 +84,8 @@ InstallGlobalFunction(FactorsPolynomialAlnuth, function( poly )
     faktoren := [ ];
     lcoeff := LeadingCoefficient( poly );
     coeffs := CoefficientsOfUnivariatePolynomial( poly / lcoeff );
-    coeffs := List( Reversed( coeffs ),
-                    c -> Coefficients( EquationOrderBasis( H ), c ) );
     for fak in AL_FUNCS.PolynomialFactorsDescription( H, coeffs ) do
-        coeff := [ ];
-        for c in Reversed( fak ) do
-            if ( c in Rationals ) then
-                Add( coeff, c );
-            else
-                Add( coeff, LinearCombination( EquationOrderBasis(H), c ) );
-            fi;
-        od;
-        Add( faktoren, UnivariatePolynomial( H, One(H)*coeff ) );
+        Add( faktoren, UnivariatePolynomial( H, fak ) );
     od;
     faktoren[1] := lcoeff * faktoren[1];
     StoreFactorsPol( H, poly, faktoren );

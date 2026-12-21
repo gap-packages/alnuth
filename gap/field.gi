@@ -75,22 +75,10 @@ end );
 ##  
 InstallMethod(MaximalOrderBasis, "for number field", true,[IsNumberField], 0, 
 function( F ) 
-    local e, T, b, B;
-  
     if DegreeOverPrimeField(F)=1 then
         return EquationOrderBasis(F);
     fi;
-    e := EquationOrderBasis(F);
-    T := AL_FUNCS.MaximalOrderDescription(F);
-    b := List( T, x -> LinearCombination( e, x ) );
-    B := Objectify(NewType(FamilyObj(F), IsFiniteBasisDefault and
-                                         IsRelativeBasisDefaultRep),
-                           rec());
-    SetUnderlyingLeftModule( B, F );
-    SetBasisVectors( B, b );
-    B!.basis := e;
-    B!.basechangeMatrix := Immutable( T^-1 );
-    return B;
+    return RelativeBasisNC( Basis( F ), AL_FUNCS.MaximalOrderDescription( F ) );
 end );
 
 #############################################################################
@@ -140,17 +128,10 @@ BindGlobal( "AddUnitGroupOfNumberField", function( F, units )
 end );
 
 BindGlobal( "UnitGroupOfNumberField", function( F )
-    local eqn, uni, gen, G, r, H, nat;
+    local G;
 
-    # determine generators
-    eqn := EquationOrderBasis(F);
-    uni := AL_FUNCS.UnitGroupDescription(F);
-    if uni=[-1] then
-        G:=GroupByGenerators([-1*eqn[1]]);
-    else
-        gen := List( uni, x -> LinearCombination( eqn, x ) );
-        G := GroupByGenerators(gen);
-    fi;
+    G := GroupByGenerators( AL_FUNCS.UnitGroupDescription( F ) );
+
     # add info
     SetIsUnitGroup( G, true );
     SetFieldOfUnitGroup( G, F );
@@ -161,8 +142,7 @@ BindGlobal( "UnitGroupOfNumberField", function( F )
 end );
 
 InstallMethod( UnitGroup, "for number field", true,
-[IsNumberField], 0, function( F ) return
-UnitGroupOfNumberField( F ); end);
+[IsNumberField], UnitGroupOfNumberField);
 
 #############################################################################
 ##
@@ -188,7 +168,7 @@ BindGlobal( "AL_ExponentsTrivialUnits", function( unit, one )
 end );
 
 BindGlobal( "ExponentsOfUnitsOfNumberField", function( F, elms )
-    local base, coef, exps, gens;
+    local exps;
 
     # catch a trivial case
     if IsPrimeField(F) then 
@@ -201,13 +181,10 @@ BindGlobal( "ExponentsOfUnitsOfNumberField", function( F, elms )
     fi; 
 
     # determine exponents
-    base := EquationOrderBasis( F );
-    coef := List( elms, x -> Coefficients( base, x ) );
-    exps := AL_FUNCS.ExponentsOfUnitsDescriptionWithRank( F, coef );
+    exps := AL_FUNCS.ExponentsOfUnitsDescriptionWithRank( F, elms );
 
     # add unit group if this is not yet known
-    gens := List( exps.units, x -> LinearCombination( base, x ) );
-    AddUnitGroupOfNumberField( F, gens );
+    AddUnitGroupOfNumberField( F, exps.units );
 
     # return exponents
     if exps.expns = [ ] then 
@@ -226,16 +203,13 @@ return ExponentsOfUnitsOfNumberField( F, elms ); end);
 #F ExponentsOfUnitsWithRank( F, elms )
 ##
 BindGlobal( "ExponentsOfUnitsWithRank", function( F, elms )
-    local base, flat, coef, exps, gens;
+    local exps;
 
     # determine exponents
-    base := EquationOrderBasis( F );
-    coef := List( elms, x -> Coefficients( base, x ) );
-    exps := AL_FUNCS.ExponentsOfUnitsDescriptionWithRank( F, coef );
+    exps := AL_FUNCS.ExponentsOfUnitsDescriptionWithRank( F, elms );
 
     # add unit group if this is not yet known
-    gens := List( exps.units, x -> LinearCombination( base, x ) );
-    AddUnitGroupOfNumberField( F, gens );
+    AddUnitGroupOfNumberField( F, exps.units );
 
     # return exponents
     return rec(exps:=exps.expns, rank:=exps.rank);
@@ -246,21 +220,18 @@ end );
 #F NormCosetsOfNumberField( F, norm )
 ##
 InstallGlobalFunction( NormCosetsOfNumberField, function( F, norm )
-    local base, reps, gens;
+    local reps;
 
     # catch a trivial case
     if IsPrimeField(F) then return [norm*One(F)]; fi;
 
     # get representatives mod unit group
-    base := EquationOrderBasis( F );
     reps := AL_FUNCS.NormCosetsDescription( F, norm );
 
     # add unit group if this is not yet known
-    gens := List( reps.units, x -> LinearCombination( base, x ) );
-    AddUnitGroupOfNumberField( F, gens );
+    AddUnitGroupOfNumberField( F, reps.units );
 
-    # translate coset reps
-    return List( reps.creps, x -> LinearCombination( base, x ) );
+    return reps.creps;
 end );
 
 #############################################################################

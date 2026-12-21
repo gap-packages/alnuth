@@ -109,18 +109,11 @@ end );
 #F ExponentsOfFractionalIdealDescription( F, elms )
 ##
 BindGlobal( "ExponentsOfFractionalIdealDescription", function( F, elms )
-    local base, flat, coef, exps, gens;
 
     # catch a trivial case
     if IsPrimeField(F) then return List( elms, x -> Norm( F, x ) ); fi;
 
-    # determine exponents
-    base := EquationOrderBasis( F );
-    coef := List( elms, x -> Coefficients( base, x ) );
-    exps := AL_FUNCS.ExponentsOfFractionalIdealDescription( F, coef );
-
-    # return exponents
-    return exps;
+    return AL_FUNCS.ExponentsOfFractionalIdealDescription( F, elms );
 end );
 
 

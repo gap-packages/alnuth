@@ -84,7 +84,8 @@ InstallGlobalFunction(FactorsPolynomialAlnuth, function( poly )
     faktoren := [ ];
     lcoeff := LeadingCoefficient( poly );
     coeffs := CoefficientsOfUnivariatePolynomial( poly / lcoeff );
-    coeffs := List( Reversed( coeffs ), ExtRepOfObj );
+    coeffs := List( Reversed( coeffs ),
+                    c -> Coefficients( EquationOrderBasis( H ), c ) );
     for fak in AL_FUNCS.PolynomialFactorsDescription( H, coeffs ) do
         coeff := [ ];
         for c in Reversed( fak ) do

@@ -230,6 +230,13 @@ second argument in the call to <C>LoadPackage</C>. (See <Ref BookName="ref" Func
 in the &GAP; reference manual or type <C>?LoadPackage</C> within a GAP session).
 <P/>
 
+The functions of &Alnuth; that return pcp groups, such as
+<Ref Func="PcpPresentationOfMultiplicativeSubgroup"/> and the
+<C>IsomorphismPcpGroup</C> methods for unit groups and multiplicative
+subgroups, need the &Polycyclic; package. It is a suggested package of
+&Alnuth;, so <C>LoadPackage("alnuth");</C> loads it too if it is installed.
+<P/>
+
 Once the package is loaded, it is possible to check the correct installation
 running a short test by calling <C>ReadPackage("Alnuth", "tst/testinstall.tst");</C>.
 <P/>

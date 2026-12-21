@@ -4,7 +4,7 @@
 In this section we outline two example computations with the functions
 of the previous chapter. The first example uses number fields defined
 by matrices and the second example considers number fields defined by
-a polynomial.
+a polynomial. Both need the &Polycyclic; package to be loaded.
 
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <Section Label="Number fields defined by matrices">

@@ -101,9 +101,10 @@ PackageDoc := rec(
 ),
 
 Dependencies := rec(
-  GAP := ">= 4.8",
-  NeededOtherPackages := [[ "polycyclic", ">=1.1" ]],
-  SuggestedOtherPackages := [], 
+  GAP := ">= 4.13",
+  NeededOtherPackages := [],
+  SuggestedOtherPackages := [[ "polycyclic", ">= 1.1" ]],
+  TestPackages := [[ "polycyclic", ">= 1.1" ], [ "radiroot", ">= 1.0" ]],
   NeededSystemPackages := rec( Ubuntu := [["pari-gp"]], Homebrew := [["pari"]] ),
   ExternalConditions := 
 [["needs the PARI/GP computer algebra system Version 2.5 or higher",
@@ -113,6 +114,8 @@ Dependencies := rec(
 Extensions := [
     rec( needed := [ [ "OscarInterface", ">= 1.3.0" ] ],
          filename := "gap/oscar.gi" ),
+    rec( needed := [ [ "polycyclic", ">= 1.1" ] ],
+         filename := "gap/polycyclic.gi" ),
 ],
 
 AvailabilityTest := ReturnTrue,

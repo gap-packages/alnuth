@@ -1,4 +1,7 @@
 LoadPackage("alnuth");
+
+# the pcp group functions need Polycyclic
+LoadPackage("polycyclic");
 LoadPackage("radiroot");
 
 # ensure name of indeterminate matches the manual

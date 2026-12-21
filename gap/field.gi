@@ -95,21 +95,6 @@ end );
 ##
 #M UnitGroup( F )
 ##
-BindGlobal( "AddNaturalHomomorphismOfUnitGroup", function( G )
-    local gens, rels, H, nat;
-
-    # the generators of G are independent and the first one is torsion
-    gens := GeneratorsOfGroup(G);
-    rels := List( gens, x -> 0 ); rels[1] := Order( gens[1] );
-    H := AbelianPcpGroup( Length(rels), rels );
-    nat := GroupHomomorphismByImagesNC( G, H, gens, AsList(Pcp(H)) );
-
-    # add infos
-    SetIsBijective( nat, true );
-    SetIsUnitGroupIsomorphism( nat, true );
-    SetIsomorphismPcpGroup( G, nat );
-end );
-
 BindGlobal( "AddUnitGroupOfNumberField", function( F, units )
     local gens, G;
 
@@ -123,7 +108,6 @@ BindGlobal( "AddUnitGroupOfNumberField", function( F, units )
     G := GroupByGenerators( units );
     SetIsUnitGroup( G, true );
     SetFieldOfUnitGroup( G, F );
-    AddNaturalHomomorphismOfUnitGroup( G );
     SetUnitGroup( F, G );
 end );
 
@@ -135,7 +119,6 @@ BindGlobal( "UnitGroupOfNumberField", function( F )
     # add info
     SetIsUnitGroup( G, true );
     SetFieldOfUnitGroup( G, F );
-    AddNaturalHomomorphismOfUnitGroup( G );
 
     # return
     return G;

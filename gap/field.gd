@@ -44,5 +44,7 @@ DeclareGlobalFunction( "RelationLatticeOfTFUnits");
 DeclareGlobalFunction( "RelationLatticeModUnits");
 DeclareGlobalFunction( "RelationLatticeTF");
 DeclareGlobalFunction( "RelationLatticeOfUnits");
+
+# installed in gap/polycyclic.gi, read once Polycyclic is loaded
 DeclareGlobalFunction( "PcpPresentationMultGroupByFieldEl");
 DeclareGlobalFunction( "PcpPresentationOfMultiplicativeSubgroup");

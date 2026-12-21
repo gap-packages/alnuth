@@ -9,64 +9,57 @@
 
 BindGlobal("OSCAR_AL_FUNCS", rec());
 
-# store isomorphism between GAP and OSCAR univariate polynomial ring over the
-# rationals as we need it again and again, for each new number field
-OSCAR_AL_FUNCS.PolyRingIso := Oscar_jl.iso_gap_oscar(PolynomialRing(Rationals));
+# Elements of a GAP number field F are mapped to and from an isomorphic Oscar
+# number field by Oscar_jl.iso_gap_oscar(F). That returns IsoGapOscar(F), an
+# attribute declared by OscarInterface, so F stores the map, and Hecke's
+# caches on its codomain (maximal order, unit group) last between calls.
 
-# Given a GAP number field, return an isomorphic Oscar number field.
-# This field is also cached
-OSCAR_AL_FUNCS.OscarField := function(F)
-  local f;
-  if not IsBound(F!.oscarField) then
-    f := OSCAR_AL_FUNCS.PolyRingIso(IntegerDefiningPolynomial(F));
-    F!.oscarField := Oscar_jl.number_field(f)[1];
-  fi;
-  return F!.oscarField;
+# the preimages under <iso> of a Julia vector of elements of its codomain
+OSCAR_AL_FUNCS.Preimages := function(iso, v)
+  return List(JuliaToGAP(IsList, v), y -> Oscar_jl.preimage(iso, y));
 end;
 
 OSCAR_AL_FUNCS.MaximalOrderDescription := function(F)
-  local K, O, basis;
+  local iso, K, O;
 
-  K := OSCAR_AL_FUNCS.OscarField(F);
+  iso := Oscar_jl.iso_gap_oscar(F);
+  K := Oscar_jl.codomain(iso);
   O := Oscar_jl.maximal_order(K);
-  basis := Julia.map(Oscar_jl.coordinates,Oscar_jl.basis(O,K));
 
-  return JuliaToGAP(IsList, basis, true);
+  return OSCAR_AL_FUNCS.Preimages(iso, Oscar_jl.basis(O, K));
 end;
 
 OSCAR_AL_FUNCS.UnitGroupDescription := function(F)
-  local K, O, U_m, U, m, basis;
+  local iso, K, O, U_m, U, m;
 
-  K := OSCAR_AL_FUNCS.OscarField(F);
+  iso := Oscar_jl.iso_gap_oscar(F);
+  K := Oscar_jl.codomain(iso);
   O := Oscar_jl.maximal_order(K);
   U_m := Oscar_jl.unit_group(O);
   U := U_m[1];
   m := U_m[2];
 
-  basis := Julia.map(Oscar_jl.coordinates, Julia.map(K, Julia.map(m, Oscar_jl.gens(U))));
-
-  return JuliaToGAP(IsList, basis, true);
+  return OSCAR_AL_FUNCS.Preimages(iso, Julia.map(K, Julia.map(m, Oscar_jl.gens(U))));
 end;
 
 OSCAR_AL_FUNCS.ExponentsOfUnitsDescriptionWithRank := function(F, elms)
-  local K, O, U_m, U, m, basis, units, rank, expns, x;
+  local iso, K, O, U_m, U, m, units, rank, expns, x;
 
-  K := OSCAR_AL_FUNCS.OscarField(F);
+  iso := Oscar_jl.iso_gap_oscar(F);
+  K := Oscar_jl.codomain(iso);
   O := Oscar_jl.maximal_order(K);
   U_m := Oscar_jl.unit_group(O);
   U := U_m[1];
   m := U_m[2];
 
-  basis := Julia.map(Oscar_jl.coordinates, Julia.map(K, Julia.map(m, Oscar_jl.gens(U))));
-  units := JuliaToGAP(IsList, basis, true);
+  units := OSCAR_AL_FUNCS.Preimages(iso, Julia.map(K, Julia.map(m, Oscar_jl.gens(U))));
 
   # the order of the torsion part of the full unit group
   rank := Oscar_jl.GAP.GapObj(Oscar_jl.order(U_m[1][1]));
 
   expns := [];
   for x in elms do
-     # map GAP int vector to Oscar element
-     Add(expns, Oscar_jl.GAP.GapObj(Oscar_jl.preimage(m, K(GAPToJulia(x))).coeff)[1]);
+     Add(expns, Oscar_jl.GAP.GapObj(Oscar_jl.preimage(m, iso(x)).coeff)[1]);
   od;
 
   # return result
@@ -75,12 +68,13 @@ OSCAR_AL_FUNCS.ExponentsOfUnitsDescriptionWithRank := function(F, elms)
 end;
 
 OSCAR_AL_FUNCS.ExponentsOfFractionalIdealDescription := function(F, elms)
-  local K, O, tmp, ideals, result, blah, vec, I;
+  local iso, K, O, tmp, ideals, result, blah, vec, I;
 
-  K := OSCAR_AL_FUNCS.OscarField(F);
+  iso := Oscar_jl.iso_gap_oscar(F);
+  K := Oscar_jl.codomain(iso);
   O := Oscar_jl.maximal_order(K);
 
-  tmp := Julia.map(x -> Oscar_jl.factor(K(GAPToJulia(x)) * O), elms);
+  tmp := Julia.map(x -> Oscar_jl.factor(iso(x) * O), elms);
   # take the union of the keys
   ideals := Julia.collect(Julia.reduce(Oscar_jl.union, Julia.map(Oscar_jl.Set, Julia.map(Oscar_jl.keys, tmp))));
   if Julia.isempty(ideals) then
@@ -100,20 +94,20 @@ OSCAR_AL_FUNCS.ExponentsOfFractionalIdealDescription := function(F, elms)
 end;
 
 OSCAR_AL_FUNCS.NormCosetsDescription := function(F, norm)
-  local K, O, U_m, U, m, basis, units, eqn, creps;
+  local iso, K, O, U_m, U, m, units, eqn, creps;
 
-  K := OSCAR_AL_FUNCS.OscarField(F);
+  iso := Oscar_jl.iso_gap_oscar(F);
+  K := Oscar_jl.codomain(iso);
   O := Oscar_jl.maximal_order(K);
   U_m := Oscar_jl.unit_group(O);
   U := U_m[1];
   m := U_m[2];
 
-  basis := Julia.map(Oscar_jl.coordinates, Julia.map(K, Julia.map(m, Oscar_jl.gens(U))));
-  units := JuliaToGAP(IsList, basis, true);
+  units := OSCAR_AL_FUNCS.Preimages(iso, Julia.map(K, Julia.map(m, Oscar_jl.gens(U))));
 
   eqn := Oscar_jl.norm_equation(O, norm);
 
-  creps := JuliaToGAP(IsList, Julia.map(Oscar_jl.coordinates, Julia.map(K, eqn)), true);
+  creps := OSCAR_AL_FUNCS.Preimages(iso, Julia.map(K, eqn));
 
   # return result
   return rec(units := units, creps := creps);
@@ -121,22 +115,21 @@ end;
 
 OSCAR_AL_FUNCS.Vector_AbsSimpleNumFieldElem := JuliaType( Julia.Vector, [ Oscar_jl.AbsSimpleNumFieldElem ] );
 
+# <coeffs> and the returned factors are coefficient lists, constant term first
 OSCAR_AL_FUNCS.PolynomialFactorsDescription := function(F, coeffs)
-  local K, cf, poly, facs, result, f, g, i;
+  local iso, K, cf, poly, facs, result, f, g, i;
 
-  K := OSCAR_AL_FUNCS.OscarField(F);
+  iso := Oscar_jl.iso_gap_oscar(F);
+  K := Oscar_jl.codomain(iso);
 
-  cf := OSCAR_AL_FUNCS.Vector_AbsSimpleNumFieldElem(Reversed(List(coeffs, x -> K(GAPToJulia(x)))));
+  cf := OSCAR_AL_FUNCS.Vector_AbsSimpleNumFieldElem(List(coeffs, x -> iso(x)));
   poly := Oscar_jl.polynomial(K, cf);
   facs := Oscar_jl.factor(poly);
   Assert(0, Oscar_jl.is_one(facs.unit));
 
   result := [];
   for f in JuliaToGAP(IsList, Oscar_jl.collect(facs.fac)) do
-    # Convert factor to GAP
-    g := Julia.map(Oscar_jl.coordinates, f[1].coeffs);
-    g := JuliaToGAP(IsList, g, true);
-    g := Reversed(g);
+    g := OSCAR_AL_FUNCS.Preimages(iso, Julia.collect(Oscar_jl.coefficients(f[1])));
 
     # add as many copies as necessary
     for i in [1..f[2]] do

@@ -19,7 +19,7 @@ InstallSubsetMaintenance( IsNumberFieldByMatrices,
 BindGlobal( "AL_SplitSemisimple", function( base )
     local  d, b, f, s, i;
     d := Length( base );
-    b := PrimitiveAlgebraElement( [  ], base );
+    b := AL_PrimitiveAlgebraElement( [  ], base );
     f := Factors( b.poly );
     if Length( f ) = 1  then
         return [ rec(
@@ -27,7 +27,7 @@ BindGlobal( "AL_SplitSemisimple", function( base )
                 poly := f ) ];
     fi;
     s := List( f, function ( x )
-            return NullspaceRatMat( Value( x, b.elem ) );
+            return TriangulizedNullspaceMat( Value( x, b.elem ) );
         end );
     s := List( [ 1 .. Length( f ) ], function ( x )
             return rec(
@@ -50,7 +50,7 @@ BindGlobal( "AL_RadicalOfAbelianRMGroup", function( mats, d )
     base := [];
     full := IdentityMat( d );
     # nath is the natural hom. from V to V/W
-    nath := NaturalHomomorphismBySemiEchelonBases( full, base );
+    nath := AL_NaturalHomomorphismBySemiEchelonBases( full, base );
     # indm for induced matrices
     indm := mats;
  
@@ -62,12 +62,12 @@ BindGlobal( "AL_RadicalOfAbelianRMGroup", function( mats, d )
         # add next element to algebra basis
         l := Length( algb );
         newv := Flat( indm[i] );
-        tmpb := SpinnUpEchelonBase(algb, [newv], indm{[1..i]},OnMatVector );
+        tmpb := AL_SpinnUpEchelonBase(algb, [newv], indm{[1..i]},AL_OnMatVector );
  
         # check whether we have added a non-semi-simple element
         subb := [];
         for j in [l+1..Length(tmpb)] do
-            mat := MatByVector( tmpb[j], Length(indm[i]) );
+            mat := AL_MatByVector( tmpb[j], Length(indm[i]) );
             f := MinimalPolynomial( Rationals, mat );
             g := Collected( Factors( f ) );
             if ForAny( g, x -> x[2] > 1 ) then
@@ -78,15 +78,15 @@ BindGlobal( "AL_RadicalOfAbelianRMGroup", function( mats, d )
         #Print("found nilpotent submodule of dimension ", Length(subb),"\n");
  
         # spinn up new subspace of radical
-        subb := SpinnUpEchelonBase( [], subb, indm, OnRight );
+        subb := AL_SpinnUpEchelonBase( [], subb, indm, OnRight );
         if Length( subb ) > 0 then
-            base := PreimageByNHSEB( subb, nath );
+            base := AL_PreimageByNHSEB( subb, nath );
             if Length( base ) = d then
                 # radical cannot be so big
                 return fail;
             fi;
-            nath := NaturalHomomorphismBySemiEchelonBases( full, base );
-            indm := List( mats, x -> InducedActionFactorByNHSEB( x, nath ) );
+            nath := AL_NaturalHomomorphismBySemiEchelonBases( full, base );
+            indm := List( mats, x -> AL_InducedActionFactorByNHSEB( x, nath ) );
             algb := [];
             i := 1;
         else
@@ -127,13 +127,13 @@ InstallGlobalFunction( "AL_HomogeneousSeriesAbelianRMGroup", function( mats, d )
     for i in [2..l] do
         sub := Concatenation( List( [i..l], x -> splt[x].basis ) );
         TriangulizeMat( sub ); 
-        Add( sers, PreimageByNHSEB( sub, nath ) );
+        Add( sers, AL_PreimageByNHSEB( sub, nath ) );
     od;
     Add( sers, radb.radical );
 
     # induce action to radical
-    nath := NaturalHomomorphismBySemiEchelonBases( full, radb.radical);
-    acts := List( mats, x -> InducedActionSubspaceByNHSEB( x, nath ));
+    nath := AL_NaturalHomomorphismBySemiEchelonBases( full, radb.radical);
+    acts := List( mats, x -> AL_InducedActionSubspaceByNHSEB( x, nath ));
    
     # use recursive call to refine radical
     rads := AL_HomogeneousSeriesAbelianRMGroup( acts, Length(radb.radical) );
@@ -222,7 +222,7 @@ InstallGlobalFunction( FieldByMatrixBasis, function( gens )
         return fail;
     fi;
     # test whether V = Field( gens )
-    if Length( AlgebraBase( gens )) > Length( gens ) then
+    if Length( AL_AlgebraBase( gens )) > Length( gens ) then
             Print("dimension of generated field is greater than vector space dimension\n"); 
             return fail; 
     fi;
@@ -237,7 +237,7 @@ end );
 #M Basis( F )
 ##
 BindGlobal( "BasisVectorsOfMatrixField", function( F )
-    return AlgebraBase( GeneratorsOfField(F) );
+    return AL_AlgebraBase( GeneratorsOfField(F) );
 end );
 
 InstallMethod( CanonicalBasis, "for matrix field", true, 

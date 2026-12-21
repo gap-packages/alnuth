@@ -1,5 +1,8 @@
 LoadPackage("alnuth");
 
+# the pcp group functions need Polycyclic
+LoadPackage("polycyclic");
+
 # ensure name of indeterminate matches the manual
 x := Indeterminate(Rationals, "x");
 

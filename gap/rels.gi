@@ -92,7 +92,7 @@ InstallGlobalFunction( RelationLatticeOfUnits, function( F, elms )
         rels2 := NullspaceIntMat( exps );
 
         # get rels as the intersection of rels1 and rels2
-        rels := LatticeIntersection( rels1, rels2 );
+        rels := AL_LatticeIntersection( rels1, rels2 );
     else
         rels := rels1;
     fi;

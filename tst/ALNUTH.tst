@@ -75,6 +75,16 @@ gap> FactorsPolynomialAlgExt( L, pol );
 [ x_1^2+x_1+(-a+1/4), x_1^2+(-a^2+3/2*a-21/16)*x_1+!1, 
   x_1^2+(a^2-3/2*a+53/16)*x_1+(a^2-3/2*a+53/16) ]
 
+# irrational coefficients, defining polynomial not integral
+gap> L := FieldByPolynomial( UnivariatePolynomial( Rationals, [ -2/9, 0, 1 ] ) );;
+gap> a := PrimitiveElement( L );;
+gap> pol := UnivariatePolynomial( L, [ a^2, -2*a, One( L ) ] );;
+gap> facs := FactorsPolynomialAlnuth( pol );;
+gap> List( facs, Degree );
+[ 1, 1 ]
+gap> Product( facs ) = pol;
+true
+
 # testing norm.gp and fracidea.gp
 gap> pol := UnivariatePolynomial( Rationals, [ 1, 0, -1, 1 ] );
 x^3-x^2+1

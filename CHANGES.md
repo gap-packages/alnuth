@@ -1,6 +1,11 @@
 This file describes changes between different versions of Alnuth
 ================================================================
 
+## Unreleased
+
+  - fixed `FactorsPolynomialAlnuth` returning wrong factors over fields whose
+    defining polynomial is not integral
+
 ## 4.0.2 (2026-06-21)
 
   - updated OSCAR integration for enhanced compatibility with the latest

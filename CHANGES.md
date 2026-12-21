@@ -5,6 +5,8 @@ This file describes changes between different versions of Alnuth
 
   - fixed `FactorsPolynomialAlnuth` returning wrong factors over fields whose
     defining polynomial is not integral
+  - various internal changes to the interface to PARI/GP and OSCAR that
+    should not affect users
 
 ## 4.0.2 (2026-06-21)
 

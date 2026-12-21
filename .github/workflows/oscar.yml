@@ -56,7 +56,9 @@ jobs:
       - name: Run OscarInterface tests inside Oscar
         env:
           ALNUTH_CHECKOUT: ${{ github.workspace }}
-          JULIA_DEPOT_PATH: "${{ runner.temp }}/julia-depot-override:"
+          # From Julia 1.11 on, a trailing empty entry no longer includes the
+          # user depot ~/.julia, which holds Oscar; so list it explicitly.
+          JULIA_DEPOT_PATH: "${{ runner.temp }}/julia-depot-override:~/.julia:"
         run: |
           julia --project=oscar-smoke --depwarn=error -e '
             using Oscar

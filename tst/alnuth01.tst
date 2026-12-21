@@ -22,5 +22,19 @@ gap> FactorsPolynomialAlgExt( L, pol );
 gap> FactorsPolynomialAlnuth( last[5] );
 [ y^2+(-a)*y+a^2 ]
 
+# doc/fields.xml:289-302
+gap> x := Indeterminate( Rationals, "x" );;
+gap> g := SplittingFieldPolynomial( x^4-2 );;
+gap> Degree( g );
+8
+gap> L := FieldByPolynomial( g );
+<algebraic extension over the Rationals of degree 8>
+gap> List( FactorsPolynomialAlgExt( L, x^4-2 ), Degree );
+[ 1, 1, 1, 1 ]
+gap> Degree( SplittingFieldPolynomial( (x^2+1)*(x^2-2) ) );
+4
+gap> SplittingFieldPolynomial( (x-2)*(x^2-4) );
+x
+
 #
 gap> STOP_TEST("alnuth01.tst", 1);

@@ -267,6 +267,46 @@ gap> FactorsPolynomialAlnuth( last[5] );
 
 
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<Section Label="Splitting fields">
+<Heading>Splitting fields</Heading>
+
+<ManSection>
+<Func Name="SplittingFieldPolynomial" Arg="pol"/>
+<Description>
+returns a defining polynomial of the splitting field of the nonzero rational
+polynomial <A>pol</A>, that is of the smallest field containing all roots of
+<A>pol</A>. The result is a monic irreducible rational polynomial in the
+indeterminate of <A>pol</A>, of degree 1 if all roots of <A>pol</A> are
+rational. The polynomial <A>pol</A> need not be irreducible.
+<P/>
+
+The result is computed by the external CAS: by the function
+<C>nfsplitting</C> of PARI/GP, which needs PARI/GP 2.9 or higher, or by
+<C>splitting_field</C> of OSCAR. It depends on the CAS and its version.
+Constructing the field from it with <C>FieldByPolynomial</C> may take much
+longer than this function if the degree is large.
+
+<Example><![CDATA[
+gap> x := Indeterminate( Rationals, "x" );;
+gap> g := SplittingFieldPolynomial( x^4-2 );;
+gap> Degree( g );
+8
+gap> L := FieldByPolynomial( g );
+<algebraic extension over the Rationals of degree 8>
+gap> List( FactorsPolynomialAlgExt( L, x^4-2 ), Degree );
+[ 1, 1, 1, 1 ]
+gap> Degree( SplittingFieldPolynomial( (x^2+1)*(x^2-2) ) );
+4
+gap> SplittingFieldPolynomial( (x-2)*(x^2-4) );
+x
+]]></Example>
+</Description>
+</ManSection>
+
+</Section>
+
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <Section Label="Examples">
 <Heading>Examples</Heading>
 

@@ -143,4 +143,20 @@ OSCAR_AL_FUNCS.PolynomialFactorsDescription := function(F, coeffs)
   return result;
 end;
 
+# <f> and the result are rational polynomials in the same indeterminate
+OSCAR_AL_FUNCS.SplittingFieldDescription := function(f)
+  local iso, K;
+
+  iso := Oscar_jl.iso_gap_oscar(PolynomialRing(Rationals,
+           [IndeterminateNumberOfUnivariateRationalFunction(f)]));
+  K := Oscar_jl.splitting_field(iso(f));
+
+  # Hecke returns QQ if all roots are rational
+  if Julia.isa(K, Oscar_jl.QQField) then
+    return IndeterminateOfUnivariateRationalFunction(f);
+  fi;
+
+  return Oscar_jl.preimage(iso, Oscar_jl.defining_polynomial(K));
+end;
+
 AL_FUNCS := OSCAR_AL_FUNCS;

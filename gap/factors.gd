@@ -26,6 +26,15 @@ DeclareGlobalFunction( "FactorsPolynomialAlgExt" );
 
 #############################################################################
 ##
+#F  SplittingFieldPolynomial( <pol> )
+##
+##  Returns a defining polynomial of the splitting field of the rational
+##  polynomial <pol>, computed by the external CAS
+##
+DeclareGlobalFunction( "SplittingFieldPolynomial" );
+
+#############################################################################
+##
 #M  IrrFacsAlgExtPol(<f>) . . . . . lists of irreducible factors of rational 
 ##                  polynomial over algebraic extensions, initialize default
 ##

@@ -92,6 +92,43 @@ InstallGlobalFunction(FactorsPolynomialAlnuth, function( poly )
 
     return faktoren;
 end );
+
+
+#############################################################################
+##
+#F  SplittingFieldPolynomial( <pol> )
+##
+##  Returns a defining polynomial of the splitting field of the rational
+##  polynomial <pol>, computed by the external CAS
+##
+InstallGlobalFunction( SplittingFieldPolynomial, function( pol )
+    local x, n, coeffs, m, def;
+
+    if not IsUnivariatePolynomial( pol ) or
+       not ForAll( CoefficientsOfUnivariatePolynomial( pol ), IsRat ) then
+        Error( "<pol> must be a univariate polynomial over the Rationals" );
+    fi;
+    if IsZero( pol ) then
+        Error( "<pol> must not be zero" );
+    fi;
+
+    x := IndeterminateNumberOfUnivariateRationalFunction( pol );
+    n := DegreeOfLaurentPolynomial( pol );
+    if n <= 1 then
+        return Indeterminate( Rationals, x );
+    fi;
+
+    # m^n * pol(x/m) for monic <pol> is monic with integer coefficients if m
+    # clears the denominators; its roots are m times those of <pol>
+    coeffs := CoefficientsOfUnivariatePolynomial( pol / LeadingCoefficient( pol ));
+    m := Lcm( List( coeffs, DenominatorRat ) );
+    coeffs := List( [ 0..n ], i -> m^(n-i) * coeffs[i+1] );
+
+    def := AL_FUNCS.SplittingFieldDescription(
+               UnivariatePolynomial( Rationals, coeffs, x ) );
+
+    return def / LeadingCoefficient( def );
+end );
                                                                        
 #############################################################################
 ##

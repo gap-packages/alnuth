@@ -10,7 +10,9 @@
 BindGlobal("OSCAR_AL_FUNCS", rec());
 
 # Elements of a GAP number field F are mapped to and from an isomorphic Oscar
-# number field by Oscar_jl.iso_gap_oscar(F), which is cached in F.
+# number field by Oscar_jl.iso_gap_oscar(F). That returns IsoGapOscar(F), an
+# attribute declared by OscarInterface, so F stores the map, and Hecke's
+# caches on its codomain (maximal order, unit group) last between calls.
 
 # the preimages under <iso> of a Julia vector of elements of its codomain
 OSCAR_AL_FUNCS.Preimages := function(iso, v)

@@ -8,6 +8,9 @@ This file describes changes between different versions of Alnuth
     `PcpPresentationOfMultiplicativeSubgroup` and the `IsomorphismPcpGroup`
     methods for unit groups and multiplicative subgroups, need Polycyclic
   - Alnuth now requires GAP 4.13 or newer
+  - added `SplittingFieldPolynomial`, which returns a defining polynomial of
+    the splitting field of a rational polynomial; with PARI/GP it needs
+    version 2.9 or higher
   - fixed `FactorsPolynomialAlnuth` returning wrong factors over fields whose
     defining polynomial is not integral
   - various internal changes to the interface to PARI/GP and OSCAR that

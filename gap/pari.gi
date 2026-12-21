@@ -256,6 +256,43 @@ end );
 
 #############################################################################
 ##
+#F  SplittingFieldDescriptionPari( <f> )
+##
+##  Returns a defining polynomial of the splitting field of the monic
+##  integral polynomial <f>, in the same indeterminate, computed by
+##  'nfsplitting'
+##
+BindGlobal( "SplittingFieldDescriptionPari", function( f )
+    local exe, version, result;
+
+    exe := AL_CurrentPariGpPath();
+    if exe <> fail then
+        version := "";
+        Process( DirectoryCurrent(), exe, InputTextNone(),
+                 OutputTextString( version, false ), [ "--version-short" ] );
+        version := Chomp( version );
+        if not CompareVersionNumbers( version, "2.9" ) then
+            Error( "computing splitting fields needs PARI/GP 2.9 or higher, ",
+                   "but ", exe, " is version ", version );
+        fi;
+    fi;
+
+    result := ProcessPariGP( Concatenation( PolynomialWithNameToStringList( f ) ),
+                             "splitting.gp" );
+
+    # the name of the PARI error, such as "e_STACK"
+    if IsString( result ) then
+        Error( "PARI/GP failed to compute the splitting field (", result,
+               "); if its stack overflowed (e_STACK), increase the user ",
+               "preference PariStackSize" );
+    fi;
+
+    return UnivariatePolynomial( Rationals, result,
+               IndeterminateNumberOfUnivariateRationalFunction( f ) );
+end );
+
+#############################################################################
+##
 ##  The functions in AL_FUNCS take and return elements of the number field
 ##  <F>; each backend converts them to its own representation.
 ##
@@ -266,6 +303,7 @@ BindGlobal("PARI_AL_FUNCS", rec(
     ExponentsOfFractionalIdealDescription := ExponentsOfFractionalIdealDescriptionPari,
     NormCosetsDescription := NormCosetsDescriptionPari,
     PolynomialFactorsDescription := PolynomialFactorsDescriptionPari,
+    SplittingFieldDescription := SplittingFieldDescriptionPari,
 ));
 
 AL_FUNCS := PARI_AL_FUNCS;

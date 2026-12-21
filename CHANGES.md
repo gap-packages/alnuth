@@ -1,7 +1,7 @@
 This file describes changes between different versions of Alnuth
 ================================================================
 
-## 4.0.3 (2026-MM-DD)
+## Unreleased
 
   - fixed `FactorsPolynomialAlnuth` returning wrong factors over fields whose
     defining polynomial is not integral

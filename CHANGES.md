@@ -37,7 +37,7 @@ This file describes changes between different versions of Alnuth
     reflect that it uses the active external CAS, not just PARI/GP (the
     old name is still supported as a synonym for now)
   - replaced the old `AL_*` configuration globals by GAP's user preference system;
-    the old variables are still used a fallback, but user preferences are preferred
+    the old variables are still used as a fallback, but user preferences are preferred
     if set. For details, please consult the README and the package manual.
 
 ## 3.2.1 (2022-04-05)
@@ -62,7 +62,7 @@ This file describes changes between different versions of Alnuth
 
 ## 3.1.0 (2017-12-01)
 
-  - upgraded to support PARI 2.9.0 (this required to remove support for
+  - upgraded to support PARI 2.9.0 (this required removing support for
     PARI < 2.4.3)
   - migrated the package to GitHub
 
@@ -72,7 +72,7 @@ This file describes changes between different versions of Alnuth
   - adjusted documentation to GAP 4.5
   - switched interface from KANT/KASH to PARI/GP
   - replaced all Unix specific code to allow running Alnuth under Windows
-  - removed some errorneous `Set<Property/Attribute>` calls
+  - removed some erroneous `Set<Property/Attribute>` calls
   - replaced some calls to `PrimeField` by `Rationals`
   - removed functions in `unithom.gi` covered by Polycyclic
   - replaced (possibly expensive) call to `FieldOfPolynomial`

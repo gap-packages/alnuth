@@ -91,7 +91,7 @@ Returns the degree of <A>F</A> over the rationals.
 <Func Name="IsIntegerOfNumberField" Arg="F, k"/>
 <Description>
 These functions return bases for the equation order or the maximal order
-of the number field <A>F</A>. Also, they allow to check if a given element is
+of the number field <A>F</A>. Also, they allow one to check if a given element is
 an integer in the given number field.
 </Description>
 </ManSection>

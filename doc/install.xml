@@ -118,7 +118,7 @@ which prints the version number, if the user preference
 </Description>
 </ManSection>
 
-If you cannot use the default setting for you purpose, you have
+If you cannot use the default setting for your purpose, you have
 several ways to configure Alnuth.
 <P/>
 
@@ -270,7 +270,7 @@ more information.
 If you find any bugs or have any suggestions or comments, we would very much
 appreciate it if you would let us know by submitting an issue at the &Alnuth;
 issue tracker on GitHub <URL>https://github.com/gap-packages/alnuth/issues</URL>
-or by writing an mail to <Email>support@gap-system.org</Email>.
+or by writing a mail to <Email>support@gap-system.org</Email>.
 
 </Section>
 </Chapter>

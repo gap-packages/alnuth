@@ -103,7 +103,7 @@ For the default setting to work under Windows the downloaded executable file,
 for example `gp-2-5-0.exe` has to be renamed to `gp.exe` and moved to one of
 the directories listed by `DirectoriesSystemPrograms()`.
 
-If you cannot use the default setting for you purpose, you can find more
+If you cannot use the default setting for your purpose, you can find more
 information in the last chapter of the Alnuth manual.
 The most important user preferences are:
 
@@ -180,7 +180,7 @@ last chapter of the documentation of Alnuth for more information.
 If you find any bugs or have any suggestions or comments, we would very much
 appreciate it if you would let us know by submitting an issue at the Alnuth
 issue tracker on GitHub <https://github.com/gap-packages/alnuth/issues> or by
-writing an mail to <support@gap-system.org>.
+writing a mail to <support@gap-system.org>.
 
 ## License
 

@@ -117,17 +117,39 @@ OSCAR_AL_FUNCS.Vector_AbsSimpleNumFieldElem := JuliaType( Julia.Vector, [ Oscar_
 
 # <coeffs> and the returned factors are coefficient lists, constant term first
 OSCAR_AL_FUNCS.PolynomialFactorsDescription := function(F, coeffs)
-  local iso, K, cf, poly, facs, result, f, g, i;
+  local iso, K, cf, poly, X, r, lin, facs, result, f, g, i;
 
   iso := Oscar_jl.iso_gap_oscar(F);
   K := Oscar_jl.codomain(iso);
 
   cf := OSCAR_AL_FUNCS.Vector_AbsSimpleNumFieldElem(List(coeffs, x -> iso(x)));
   poly := Oscar_jl.polynomial(K, cf);
+
+  # If the degree of poly is at least that of K, then Hecke finds roots much
+  # faster than it factors: for a polynomial of degree 42 that splits over a
+  # field of degree 42, 0.7 s instead of 47 s; so split off the linear factors
+  # first. Below that degree Hecke factors with Trager's algorithm, which is
+  # faster than the first computation of roots over K. Workaround until Hecke
+  # does this itself, see https://github.com/thofma/Hecke.jl/pull/2745
+  result := [];
+  if Oscar_jl.degree(poly) >= Oscar_jl.degree(K) then
+    X := Oscar_jl.gen(Oscar_jl.parent(poly));
+    for r in JuliaToGAP(IsList, Oscar_jl.roots(poly)) do
+      lin := X - r;
+      g := OSCAR_AL_FUNCS.Preimages(iso, Julia.collect(Oscar_jl.coefficients(lin)));
+      repeat
+        poly := Oscar_jl.divexact(poly, lin);
+        Add(result, g);
+      until not Oscar_jl.is_zero(Oscar_jl.evaluate(poly, r));
+    od;
+    if Oscar_jl.degree(poly) = 0 then
+      return result;
+    fi;
+  fi;
+
   facs := Oscar_jl.factor(poly);
   Assert(0, Oscar_jl.is_one(facs.unit));
 
-  result := [];
   for f in JuliaToGAP(IsList, Oscar_jl.collect(facs.fac)) do
     g := OSCAR_AL_FUNCS.Preimages(iso, Julia.collect(Oscar_jl.coefficients(f[1])));
 

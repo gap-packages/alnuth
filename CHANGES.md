@@ -1,7 +1,7 @@
 This file describes changes between different versions of Alnuth
 ================================================================
 
-## Unreleased
+## 4.1.0 (2026-12-24)
 
   - Polycyclic is now a suggested instead of a needed package, so Alnuth
     can be loaded without it; the functions returning pcp groups, such as

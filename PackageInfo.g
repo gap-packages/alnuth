@@ -9,7 +9,7 @@ SetPackageInfo( rec(
 PackageName := "Alnuth",
 Subtitle := "ALgebraic NUmber THeory and an interface to PARI/GP and OSCAR",
 Version := "4.1.0",
-Date := "21/12/2026", # dd/mm/yyyy format
+Date := "24/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 SourceRepository := rec(

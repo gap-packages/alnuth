@@ -127,7 +127,8 @@ OSCAR_AL_FUNCS.PolynomialFactorsDescription := function(F, coeffs)
 
   # Hecke finds roots much faster than it factors: for a polynomial of
   # degree 42 that splits over a field of degree 42, 0.7 s instead of 47 s;
-  # so split off the linear factors first
+  # so split off the linear factors first. Workaround until Hecke does this
+  # itself, see https://github.com/thofma/Hecke.jl/pull/2745
   result := [];
   X := Oscar_jl.gen(Oscar_jl.parent(poly));
   for r in JuliaToGAP(IsList, Oscar_jl.roots(poly)) do
